@@ -4,7 +4,7 @@
   "owner": { "name": "Astrolay" },
   "plugins": [
     {
-      "name": "website-skills",
+      "name": "astrolay",
       "source": "./",
       "description": "Design, build, launch-check and AI-feature skills for websites, in one plugin."
     }

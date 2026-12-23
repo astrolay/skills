@@ -4,7 +4,7 @@
 Usage: pack.py [--out DIR]      default: dist/
 
   <skill>.zip             one skill, for claude.ai's skill upload
-  website-skills.zip      all four as one Claude plugin
+  astrolay.zip            all four as one Claude plugin
   website-skills.md       the four SKILL.md in one file, for any chat that takes a file
   site/                   put in a website's folder so any AI that opens it gets the skills:
                           AGENTS.md, CLAUDE.md, .agents/skills, .claude/skills
@@ -74,7 +74,7 @@ def main():
         with zipfile.ZipFile(out / f"{s.name}.zip", "w") as z:
             for f in files(s):
                 add(z, f.relative_to(SKILLS).as_posix(), f.read_bytes())
-    with zipfile.ZipFile(out / "website-skills.zip", "w") as z:
+    with zipfile.ZipFile(out / "astrolay.zip", "w") as z:
         add(z, ".claude-plugin/plugin.json", (REPO / ".claude-plugin/plugin.json").read_bytes())
         for f in files(SKILLS):
             add(z, f"skills/{f.relative_to(SKILLS).as_posix()}", f.read_bytes())

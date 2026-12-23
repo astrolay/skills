@@ -13,10 +13,10 @@ Your own brand and design system always come first. Signs of AI are flags, not b
 
 ## Install
 
-**Claude** (web, desktop, Cowork, Claude Code): on the Plugins page choose **Add**, **Add marketplace**, enter `astrolay/skills`, turn on **Sync automatically**, then add **website-skills**. Updates then arrive by themselves. If you uploaded these skills as zips before, remove those first. In Claude Code you can also type:
+**Claude** (web, desktop, Cowork, Claude Code): on the Plugins page choose **Add**, **Add marketplace**, enter `astrolay/skills`, turn on **Sync automatically**, then add **astrolay**. Updates then arrive by themselves. If you uploaded these skills as zips before, remove those first. In Claude Code you can also type:
 
 ```
-/plugin install website-skills --marketplace astrolay/skills
+/plugin install astrolay --marketplace astrolay/skills
 ```
 
 **Codex, Cursor, GitHub Copilot, Gemini CLI:**
@@ -28,6 +28,8 @@ git clone https://github.com/astrolay/skills.git ~/astrolay-skills
 ```bash
 sh ~/astrolay-skills/tools/install.sh
 ```
+
+If you already have a skill of your own with the same name, the installer stops, changes nothing and says which folder it is.
 
 To update later, which also says what changed:
 
