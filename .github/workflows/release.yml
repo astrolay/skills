@@ -1,0 +1,22 @@
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**", "AGENTS.md", ".claude-plugin/**", "tools/**", ".github/workflows/release.yml"]
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: python3 tools/pack.py --out out
+      - name: Publish the files
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          (cd out/site && zip -qr ../site-pack.zip .)
+          tag="v$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"
+          gh release create "$tag" out/*.zip out/website-skills.md out/index.json \
+            --target "$GITHUB_SHA" --latest --title "$tag" --notes "$(git log -1 --format=%B | grep -v '^Co-Authored-By' )"

@@ -1,0 +1,6 @@
+.DS_Store
+._*
+*.zip
+dist/
+out/
+__pycache__/

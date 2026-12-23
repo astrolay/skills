@@ -1,0 +1,12 @@
+{
+  "name": "astrolay",
+  "description": "Astrolay's free website skills.",
+  "owner": { "name": "Astrolay" },
+  "plugins": [
+    {
+      "name": "website-skills",
+      "source": "./",
+      "description": "Design, build, launch-check and AI-feature skills for websites, in one plugin."
+    }
+  ]
+}
