@@ -29,6 +29,8 @@ git clone https://github.com/astrolay/skills.git ~/astrolay-skills
 sh ~/astrolay-skills/tools/install.sh
 ```
 
+If Claude on the same computer has the plugin, add `--no-claude` to this command and to the update one, so Claude doesn't get every skill twice.
+
 If you already have a skill of your own with the same name, the installer stops, changes nothing and says which folder it is.
 
 To update later, which also says what changed:

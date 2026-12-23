@@ -4,8 +4,14 @@
 #   ~/.claude/skills/<name>   Claude Code (also read by Cursor and GitHub Copilot)
 #   ~/.agents/skills/<name>   Codex, Cursor, GitHub Copilot, Gemini CLI
 # Run it again after changing a skill: it replaces the old copies.
+#   --no-claude   leaves ~/.claude/skills alone, for when Claude has the astrolay plugin
 # A skill of your own with the same name is never replaced: it stops before changing anything.
 set -eu
+case "${1-}" in
+  "") claude="$HOME/.claude/skills" ;;
+  --no-claude) claude= ;;
+  *) echo "Usage: install.sh [--no-claude]" >&2; exit 2 ;;
+esac
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 MARK=.astrolay # in every folder this script makes
 
@@ -15,7 +21,7 @@ ours() {
 }
 
 taken=
-for dest in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+for dest in ${claude:+"$claude"} "$HOME/.agents/skills"; do
   for src in "$REPO"/skills/*/; do
     to="$dest/$(basename "$src")"
     if [ -e "$to" ] || [ -L "$to" ]; then
@@ -33,7 +39,7 @@ if [ -n "$taken" ]; then
   exit 1
 fi
 
-for dest in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+for dest in ${claude:+"$claude"} "$HOME/.agents/skills"; do
   mkdir -p "$dest"
   for src in "$REPO"/skills/*/; do
     name=$(basename "$src")
