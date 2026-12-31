@@ -1,4 +1,4 @@
-Contents: 4. Deployment, operations, cost and performance · 4.1 Releases, environments and undo · 4.2 Monitoring, logs and incidents · 4.3 Backups and recovery · 4.4 Cost control · 4.5 Scaling and lock-in · 4.6 Performance (speed) · 4.7 Domains, DNS and certificates · 4.8 Outages and telling users · 4.9 One region, one provider, slow pages · 4.10 Layout shift (speed): content jumping while the page loads · 4.11 Deployment
+Contents: 4. Deployment, operations, cost and performance · 4.1 Releases, environments and undo · 4.2 Monitoring, logs and incidents · 4.3 Backups and recovery · 4.4 Cost control · 4.5 Scaling and lock-in · 4.6 Performance (speed) · 4.7 Domains, DNS and certificates · 4.8 Outages and telling users · 4.9 One region, one provider, slow pages · 4.10 Layout shift (speed): content jumping while the page loads · 4.11 Deployment · 4.12 Building on Cloudflare (Workers, D1, R2, Durable Objects)
 
 ## 4. Deployment, operations, cost and performance
 
@@ -153,3 +153,15 @@ Contents: 4. Deployment, operations, cost and performance · 4.1 Releases, envir
 ### 4.11 Deployment
 
 - [ ] #477 **Reloading a page or opening a shared link shows "404 Not Found"** — the app works when you start from the home page, but reloading any other page fails, because the host isn't told to send every address to the app. (~2)
+
+### 4.12 Building on Cloudflare (Workers, D1, R2, Durable Objects)
+
+- [ ] #891 **Built without knowing the platform's limits** — one request on the free plan gets 10 ms of computing, 128 MB of memory and 50 calls to outside services.
+  Building a page or reading a large file in one go passes them, and it shows only with real sizes.
+  Measure the largest real case, and split the work.
+  (~1)
+- [ ] #892 **File storage opened to everyone** — an R2 bucket is private until someone switches on its public address, and then every file in it can be fetched by its name. Keep it private, and hand files out through code that checks who asks. (~1)
+- [ ] #893 **Database changes that break the version still running** — while an update goes out, old and new code use the same database, and going back to the old code does not take the change back. Only add tables and columns; remove old ones in a later update. (~2)
+- [ ] #894 **Timers that do their work twice, or are cut off** — a Durable Object's alarm runs at least once, is tried again up to 6 times after a fault, and is stopped after 15 minutes. Make the work safe to repeat, save after each step, and give every outside call a time limit that fits. (~2)
+- [ ] #895 **Types for settings written by hand** — the names of databases, stores and secrets in the code drift from the real settings, and the fault shows only when live. Have `wrangler types` write them from the settings, and check that in every build. (~1)
+- [ ] #896 **What a person sends trusted because the browser checked it** — TypeScript checks nothing while the code runs, so the server must check each request itself: the fields, their kind and their size. (~1)

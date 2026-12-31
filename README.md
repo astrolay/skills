@@ -6,7 +6,7 @@ Free skills that help any AI tool design, build and check websites that look del
 | --- | --- |
 | `website-design` | Look and copy: the common signs of an AI-made site, how strong each one is, when it is fine, and what to do instead |
 | `website-build` | Code: accessibility, forms, states, speed, SEO, security headers, modern CSS, app screens |
-| `website-launch-check` | Review before going live: 822 known problems, with a report format |
+| `website-launch-check` | Review before going live: 828 known problems, with a report format |
 | `website-ai-features` | Chatbots, assistants and other AI features people can trust |
 
 Your own brand and design system always come first. Signs of AI are flags, not bans.

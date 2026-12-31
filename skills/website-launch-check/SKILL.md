@@ -1,6 +1,6 @@
 ---
 name: website-launch-check
-description: Reviews a website or web app against 822 problems that AI-built projects commonly have (security, leaked keys, privacy and legal, deployment and cost, reliability, UI and accessibility, SEO), and reports findings in priority order. Use before a site goes live, when asked to audit, review or check a project, or after building with an AI tool such as Lovable, Bolt, v0, Replit, Cursor or Claude Code. Also useful while building, to avoid adding these problems.
+description: Reviews a website or web app against 828 problems that AI-built projects commonly have (security, leaked keys, privacy and legal, deployment and cost, reliability, UI and accessibility, SEO), and reports findings in priority order. Use before a site goes live, when asked to audit, review or check a project, or after building with an AI tool such as Lovable, Bolt, v0, Replit, Cursor or Claude Code. Also useful while building, to avoid adding these problems.
 ---
 
 # Website launch check
